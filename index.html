@@ -1,168 +1,48 @@
-
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>猫の健康管理アプリ</title>
-  </head>
-  <body>
-    <div id="app">
-      <header class="header">
-        <h1>猫の健康管理アプリ</h1>
-        <p>大切な家族の健康を記録しましょう。</p>
-      </header>
-
-      <main>
-        <!-- ログイン・ユーザー登録エリア -->
-        <section id="auth-section">
-
-          <!-- ログインフォーム -->
-          <div id="login-area">
-            <h2>ログイン</h2>
-
-            <form id="login-form">
-              <div class="form-group">
-                <label for="login-email">メールアドレス</label>
-                <input
-                  type="email"
-                  id="login-email"
-                  name="email"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="login-password">パスワード</label>
-                <input
-                  type="password"
-                  id="login-password"
-                  name="password"
-                  required
-                />
-              </div>
-
-              <button type="submit">ログイン</button>
-            </form>
-
-            <button type="button" id="show-signup">
-              新規ユーザー登録はこちら
-            </button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="大切な猫の体重や健康状態、通院・ワクチンの記録をまとめて管理するアプリです。">
+  <title>ねこの健康ノート | 猫の健康管理</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">🐾</span><span><strong>ねこの健康ノート</strong><small>CAT HEALTH NOTE</small></span></a>
+      <div class="topbar-user"><span id="header-user"></span><button id="logout-button" class="text-button" type="button">ログアウト</button></div>
+    </header>
+    <main>
+      <section id="auth-view" class="auth-layout" hidden>
+        <div class="auth-visual"><span class="eyebrow">A LITTLE NOTE FOR YOUR FAMILY</span><h1>毎日の小さな変化を、<br>大切な記録に。</h1><p>体重や体調、通院の記録をまとめて、<br>大切な家族の健康を見守りましょう。</p><div class="auth-cat-art">🐈</div><span class="auth-deco deco-one">✳</span><span class="auth-deco deco-two">✿</span></div>
+        <div class="auth-card">
+          <div id="login-panel"><span class="section-kicker">WELCOME BACK</span><h2>ログイン</h2><p class="muted">アカウントにログインしてください。</p><form id="login-form" class="form-stack"><label>メールアドレス<input id="login-email" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>パスワード<input id="login-password" type="password" autocomplete="current-password" placeholder="パスワード" required></label><button id="login-button" class="primary-button" type="submit">ログイン</button></form><p class="switch-auth">アカウントをお持ちでない方は <button id="show-signup" class="inline-link" type="button">新規登録</button></p></div>
+          <div id="signup-panel" hidden><span class="section-kicker">GET STARTED</span><h2>新規アカウント登録</h2><p class="muted">メールアドレスとパスワードを登録してください。</p><form id="signup-form" class="form-stack"><label>メールアドレス<input id="signup-email" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>パスワード<input id="signup-password" type="password" minlength="8" autocomplete="new-password" placeholder="8文字以上" required></label><button id="signup-button" class="primary-button" type="submit">アカウントを作成</button></form><p class="switch-auth">すでに登録済みの方は <button id="show-login" class="inline-link" type="button">ログイン</button></p></div>
+          <p id="auth-message" class="message" role="status"></p>
+        </div>
+      </section>
+      <section id="dashboard-view" hidden>
+        <div class="welcome-row"><div><span class="section-kicker">YOUR CAT, YOUR STORY</span><h1>今日も、健やかな毎日を。</h1><p class="muted">日々の様子を記録して、小さな変化に気づきましょう。</p></div><div class="welcome-illustration">🌿</div></div>
+        <p id="global-message" class="message" role="status"></p>
+        <div class="dashboard-grid">
+          <aside class="sidebar">
+            <section class="panel cat-panel"><div class="panel-heading"><div><span class="section-kicker">MY FAMILY</span><h2>うちの猫</h2></div><button id="cat-add-button" class="round-add" type="button" aria-label="猫を追加">＋</button></div><div id="cat-list" class="cat-switcher-list"></div></section>
+            <section class="panel tip-panel"><span class="tip-icon">💡</span><div><strong>記録のヒント</strong><p>体重はできるだけ同じ時間帯に測ると、変化を比較しやすくなります。</p></div></section>
+          </aside>
+          <div class="main-column">
+            <section class="panel profile-panel"><div class="profile-main"><div id="selected-cat-avatar" class="profile-avatar">🐈</div><div><span class="section-kicker">CURRENTLY VIEWING</span><h2 id="selected-cat-name">猫を登録してください</h2><p id="selected-cat-meta" class="muted">登録すると健康記録を管理できます</p></div></div><div class="profile-actions"><button id="cat-edit-button" class="soft-button" type="button">プロフィール編集</button><button id="cat-delete-button" class="danger-text-button" type="button">削除</button></div></section>
+            <section id="cat-form-panel" class="panel form-panel" hidden><div class="panel-heading"><div><span class="section-kicker">PROFILE</span><h2 id="cat-form-title">新しい猫を登録</h2></div><button id="cat-cancel-button" class="close-button" type="button" hidden>×</button></div><form id="cat-form" class="form-grid"><label class="full-width">写真<input id="cat-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full-width"><img id="cat-photo-preview" class="photo-preview" alt="写真プレビュー" hidden></div><label>名前<input id="cat-name" type="text" placeholder="例：ルナ" maxlength="40" required></label><label>生年月日<input id="cat-birthday" type="date" required></label><label>性別<select id="cat-gender" required><option value="">選択してください</option><option value="オス">オス</option><option value="メス">メス</option></select></label><div class="full-width"><p id="cat-form-message" class="message"></p><button id="cat-save-button" class="primary-button" type="submit">猫を登録する</button></div></form></section>
+            <section class="panel calendar-panel"><div class="panel-heading calendar-heading"><div><span class="section-kicker">HEALTH CALENDAR</span><h2>健康記録カレンダー</h2></div><button id="record-add-button" class="primary-button add-record-button" type="button">＋ 記録を追加</button></div><div class="calendar-toolbar"><button id="calendar-prev" class="calendar-nav" type="button" aria-label="前の月">‹</button><strong id="calendar-month"></strong><button id="calendar-next" class="calendar-nav" type="button" aria-label="次の月">›</button><button id="calendar-today" class="today-button" type="button">今日</button></div><div id="calendar-grid" class="calendar-grid"></div><div class="calendar-legend"><span><i></i>記録あり</span><small>日付を選択すると詳細を確認できます</small></div></section>
+            <section class="panel day-panel"><div class="panel-heading"><div><span class="section-kicker">DAILY LOG</span><h2 id="selected-date-label">今日の記録</h2></div></div><div id="day-records" class="record-list"></div></section>
+            <section id="record-form-panel" class="panel form-panel" hidden><div class="panel-heading"><div><span class="section-kicker">HEALTH LOG</span><h2 id="record-form-title">健康記録を追加</h2></div><button id="record-cancel-button" class="close-button" type="button">×</button></div><form id="record-form" class="form-grid"><label>記録の種類<select id="record-type" required><option value="weight">体重</option><option value="stool">便</option><option value="urine">尿</option><option value="vomit">嘔吐</option><option value="hospital">通院・診察</option><option value="test">検査結果</option><option value="vaccine">ワクチン</option><option value="other">その他</option></select></label><label>日付<input id="record-date" type="date" required></label><label id="record-value-group"><span id="record-value-label">体重（kg）</span><input id="record-value" type="number" min="0" max="100" step="0.01" placeholder="例：4.25"></label><label>内容・状態<input id="record-details" type="text" maxlength="300" placeholder="例：少し柔らかめ、3種混合ワクチン"></label><label class="full-width">メモ・気づいたこと<textarea id="record-notes" rows="3" maxlength="2000" placeholder="食欲や元気の様子、病院での説明など"></textarea></label><div class="full-width"><p id="record-form-message" class="message"></p><div class="form-actions"><button id="record-cancel-button-bottom" class="soft-button" type="button">キャンセル</button><button id="record-save-button" class="primary-button" type="submit">記録を保存する</button></div></div></form></section>
+            <section class="panel recent-panel"><div class="panel-heading"><div><span class="section-kicker">RECENT ACTIVITY</span><h2>最近の記録</h2></div></div><div id="recent-records" class="record-list"></div></section>
           </div>
-
-          <!-- ユーザー登録フォーム -->
-          <div id="signup-area" hidden>
-            <h2>新規ユーザー登録</h2>
-
-            <form id="signup-form">
-              <div class="form-group">
-                <label for="signup-email">メールアドレス</label>
-                <input
-                  type="email"
-                  id="signup-email"
-                  name="email"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="signup-password">パスワード</label>
-                <input
-                  type="password"
-                  id="signup-password"
-                  name="password"
-                  minlength="8"
-                  required
-                />
-              </div>
-
-              <button type="submit">登録する</button>
-            </form>
-
-            <button type="button" id="show-login">
-              ログイン画面に戻る
-            </button>
-          </div>
-
-          <p id="auth-message" role="status"></p>
-        </section>
-
-        <!-- ログイン後に表示するエリア -->
-        <section id="app-section" hidden>
-
-          <div class="user-info">
-            <p id="user-email"></p>
-            <button type="button" id="logout-button">
-              ログアウト
-            </button>
-          </div>
-
-          <section class="cat-register">
-            <h2>猫を登録する</h2>
-
-            <form id="cat-form">
-              <div class="form-group">
-                <label for="cat-photo">顔写真</label>
-                <input
-                  type="file"
-                  id="cat-photo"
-                  name="photo"
-                  accept="image/jpeg,image/png,image/webp"
-                />
-
-                <div id="photo-preview-area" hidden>
-                  <img
-                    id="photo-preview"
-                    alt="猫の顔写真プレビュー"
-                    width="150"
-                  />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="cat-name">名前</label>
-                <input
-                  type="text"
-                  id="cat-name"
-                  name="name"
-                  placeholder="例：ルナ"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="cat-birthday">生年月日</label>
-                <input
-                  type="date"
-                  id="cat-birthday"
-                  name="birthday"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="cat-gender">性別</label>
-                <select id="cat-gender" name="gender" required>
-                  <option value="">選択してください</option>
-                  <option value="オス">オス</option>
-                  <option value="メス">メス</option>
-                </select>
-              </div>
-
-              <button type="submit">猫を登録する</button>
-            </form>
-          </section>
-
-          <section class="cat-list">
-            <h2>登録済みの猫</h2>
-            <p id="cat-message" role="status"></p>
-            <div id="cat-list"></div>
-          </section>
-
-        </section>
-      </main>
-    </div>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
+        </div>
+      </section>
+    </main>
+    <footer><span>ねこの健康ノート</span><span>大切な家族の毎日に、やさしい記録を。</span></footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
